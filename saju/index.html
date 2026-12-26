@@ -1,83 +1,15 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>사주팔자 · Korean Fortune</title>
-<meta name="description" content="사주, 관상, 손금, 타로 · Korean saju, face, palm and tarot reading">
-<meta property="og:title" content="사주팔자 · Korean Fortune">
-<meta property="og:description" content="사주, 관상, 손금, 타로 · Korean saju, face, palm and tarot reading">
-<meta property="og:image" content="https://arnoldkim85.github.io/saju/icon.png">
-<meta property="og:url" content="https://arnoldkim85.github.io/saju/">
-<link rel="icon" href="icon.png">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;background:#FAF5EB;color:#3A2E28;text-align:center;padding:32px 20px}
-main{width:100%;max-width:340px}
-img{width:112px;height:112px;border-radius:26px;box-shadow:0 6px 20px rgba(120,80,40,.16)}
-h1{font-size:26px;margin:20px 0 6px}
-p{margin:0;line-height:1.55;color:#6A5B50}
-.b{display:block;margin-top:14px;padding:15px;border-radius:14px;background:#C44E50;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
-.b.off{background:#EDE3D2;color:#7A6A5C}
-.b small{display:block;margin-top:2px;font-weight:500;font-size:14px}
-#links{margin-top:28px}
-</style>
-</head>
-<body>
-<main>
-<img src="icon.png" alt="">
-<h1 id="name">사주팔자</h1>
-<p id="tag">사주, 관상, 손금, 타로</p>
-<div id="links">
-<a class="b" id="ios" href="https://apps.apple.com/app/id6850271657">App Store</a>
-<div class="b off" id="android">Google Play<small id="soon">곧 출시돼요</small></div>
-</div>
-</main>
 <script>
-// Set to true on the day the Android app is public: Android phones then go straight to Google Play.
-var ANDROID_LIVE = false;
-var IOS = "https://apps.apple.com/app/id6850271657";
-var PLAY = "https://play.google.com/store/apps/details?id=com.sajumirror.app";
-// [name, tagline, "coming soon"]
-var T = {
-  ko: ["사주팔자", "사주, 관상, 손금, 타로", "곧 출시돼요"],
-  en: ["Korean Fortune", "Saju, face, palm and tarot reading", "Coming soon"],
-  ja: ["Korean Fortune", "四柱推命・人相・手相・タロット", "近日公開"],
-  zh: ["Korean Fortune", "四柱八字・面相・手相・塔羅", "即將推出"],
-  es: ["Korean Fortune", "Saju, rostro, mano y tarot", "Muy pronto"],
-  pt: ["Korean Fortune", "Saju, rosto, mão e tarô", "Em breve"],
-  fr: ["Korean Fortune", "Saju, visage, main et tarot", "Bientôt disponible"],
-  de: ["Korean Fortune", "Saju, Gesicht, Hand und Tarot", "Demnächst verfügbar"],
-  it: ["Korean Fortune", "Saju, viso, mano e tarocchi", "Prossimamente"],
-  nl: ["Korean Fortune", "Saju, gezicht, hand en tarot", "Binnenkort beschikbaar"],
-  pl: ["Korean Fortune", "Saju, twarz, dłoń i tarot", "Już wkrótce"],
-  tr: ["Korean Fortune", "Saju, yüz, el ve tarot falı", "Çok yakında"],
-  id: ["Korean Fortune", "Saju, wajah, telapak tangan, dan tarot", "Segera hadir"],
-  vi: ["Korean Fortune", "Tứ trụ, tướng mặt, chỉ tay và tarot", "Sắp ra mắt"],
-  th: ["Korean Fortune", "ซาจู โหงวเฮ้ง ลายมือ และไพ่ทาโรต์", "เร็ว ๆ นี้"],
-  ar: ["Korean Fortune", "الساجو وقراءة الوجه والكف والتاروت", "قريبًا"]
-};
-var $ = function (id) { return document.getElementById(id); };
-var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
-if (!T[lang]) lang = "en";
-document.documentElement.lang = lang;
-if (lang === "ar") document.documentElement.dir = "rtl";
-$("name").textContent = T[lang][0];
-$("tag").textContent = T[lang][1];
-$("soon").textContent = T[lang][2];
-
-var ua = navigator.userAgent || "";
-var isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
-var isAndroid = !isIos && /Android/i.test(ua);
-if (ANDROID_LIVE) {
-  var a = document.createElement("a");
-  a.className = "b"; a.id = "android"; a.href = PLAY; a.textContent = "Google Play";
-  $("android").replaceWith(a);
-}
-if (isAndroid) $("links").insertBefore($("android"), $("ios"));
-// The buttons stay on the page in case an in-app browser blocks the jump.
-if (isIos) location.replace(IOS);
-else if (isAndroid && ANDROID_LIVE) location.replace(PLAY);
+var ios="https://apps.apple.com/app/id6850271657",
+    play="https://play.google.com/store/apps/details?id=com.sajumirror.app",
+    ua=navigator.userAgent||"";
+if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document))location.replace(ios);
+else if(/Android/i.test(ua))location.replace(play);
 </script>
-</body>
-</html>
+<style>body{font-family:system-ui,sans-serif;background:#F7F4FC;color:#3B3550;text-align:center;padding:60px 20px}a{display:block;margin:14px auto;max-width:260px;padding:14px;border-radius:14px;background:#7A68B8;color:#fff;text-decoration:none;font-weight:700}</style>
+</head><body><h2>사주팔자</h2><p>Korean Fortune</p>
+<a href="https://apps.apple.com/app/id6850271657">App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.sajumirror.app">Google Play</a>
+</body></html>
